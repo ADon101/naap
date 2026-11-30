@@ -1,0 +1,29 @@
+{
+  "name": "naap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Naap: a voice order book for India's tailors. Talk through an order in Tamil, Hindi or English; the slip fills itself.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 8080",
+    "test": "vitest run",
+    "test:voice": "node scripts/voice-test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@ricky0123/vad-web": "0.0.31",
+    "@sapphi-red/web-noise-suppressor": "0.4.1",
+    "onnxruntime-web": "1.31.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "5.4.11",
+    "vitest": "2.1.8",
+    "ws": "8.18.0"
+  }
+}

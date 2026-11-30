@@ -1,0 +1,6 @@
+# Cloudflare Pages settings for the live site.
+# The keys are NOT here: they are set as secrets in Cloudflare (ANTHROPIC_API_KEY, SARVAM_API_KEY).
+name = "naap"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]

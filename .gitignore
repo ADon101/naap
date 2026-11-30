@@ -1,0 +1,20 @@
+node_modules
+dist
+.DS_Store
+.wrangler
+voice-test-result.json
+
+# keys: never committed (the example file with placeholders is)
+.env*
+!.env.example
+.dev.vars
+
+# recordings of real people, and the private working folders
+*.m4a
+*.wav
+*.mp3
+*.aiff
+*.mp4
+demo-video/
+deck/
+HANDOFF.md

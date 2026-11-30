@@ -1,0 +1,29 @@
+{
+  "_about": "COMING LATER. The two WhatsApp Business message templates Naap sends (server/whatsapp.js). Submit each one in Meta's WhatsApp Manager (category UTILITY), in English, Hindi and Tamil, before turning sending on. {{n}} are filled per order; WhatsApp does not allow new lines inside a filled value, so garments are joined with ' | '.",
+  "templates": [
+    {
+      "name": "naap_order_slip",
+      "category": "UTILITY",
+      "sent_when": "the tailor saves a new order",
+      "variables": ["customer name", "shop name", "measurements", "delivery date", "total", "advance paid", "balance to pay"],
+      "body": {
+        "en": "Hello {{1}}, thank you for your order at {{2}}.\nMeasurements: {{3}}\nDelivery: {{4}}\nTotal {{5}}, advance {{6}}, balance {{7}}.",
+        "hi": "नमस्ते {{1}}, {{2}} पर ऑर्डर देने के लिए धन्यवाद।\nनाप: {{3}}\nडिलीवरी: {{4}}\nकुल {{5}}, एडवांस {{6}}, बाकी {{7}}।",
+        "ta": "வணக்கம் {{1}}, {{2}}-ல் ஆர்டர் கொடுத்ததற்கு நன்றி.\nஅளவுகள்: {{3}}\nடெலிவரி: {{4}}\nமொத்தம் {{5}}, அட்வான்ஸ் {{6}}, மீதி {{7}}."
+      },
+      "example": ["Ravi", "Lakshmi Tailors", "Pant: waist 32, length 40 | Shirt: chest 38, length 29", "2026-12-04", "₹900", "₹300", "₹600"]
+    },
+    {
+      "name": "naap_order_ready",
+      "category": "UTILITY",
+      "sent_when": "the tailor taps Ready",
+      "variables": ["customer name", "garments", "shop name", "balance to pay"],
+      "body": {
+        "en": "Hello {{1}}, your {{2}} is ready at {{3}}. Please come and collect it. Balance to pay: {{4}}.",
+        "hi": "नमस्ते {{1}}, आपका {{2}} {{3}} पर तैयार है। कृपया आकर ले जाएं। बाकी रकम: {{4}}।",
+        "ta": "வணக்கம் {{1}}, உங்கள் {{2}} {{3}}-ல் தயார். வந்து வாங்கிக்கொள்ளுங்கள். மீதி தொகை: {{4}}."
+      },
+      "example": ["Ravi", "Shirt, Pant", "Lakshmi Tailors", "₹600"]
+    }
+  ]
+}

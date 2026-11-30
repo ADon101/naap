@@ -1,0 +1,28 @@
+# Runs every test on each push and pull request, so anyone can see the build is healthy.
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+
+  # The one-command start: "docker compose up" must bring the app up with no keys at all.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: The app answers on port 8080
+        run: |
+          for i in $(seq 1 30); do curl -fs http://localhost:8080/ > /dev/null && break; sleep 2; done
+          curl -fs http://localhost:8080/ | grep -q 'id="root"'
