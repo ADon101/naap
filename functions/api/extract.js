@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: /api/extract
 // The Anthropic key lives in Cloudflare's secret settings as ANTHROPIC_API_KEY and is read only here.
 // GET  -> tells the app whether AI is switched on (a key is set)
-// POST -> asks Claude Haiku to update the order from the newest sentences
+// POST -> asks Claude to update the order: Haiku for the newest sentences, Sonnet for the final read
 import { extractOrder, MODEL } from '../../server/extract.js';
 import { limiter, fromOwnSite, json, visitor } from '../../server/guard.js';
 

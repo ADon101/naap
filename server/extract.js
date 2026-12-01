@@ -57,7 +57,7 @@ export const ORDER_SCHEMA = {
   },
 };
 
-export const SYSTEM = `You keep a tailor's order slip up to date while a neighbourhood tailor in India talks with a customer in the shop.
+export const SYSTEM = `You keep a tailor's order slip up to date while a tailor in India talks with a customer in the shop.
 
 You are reading a conversation between TWO people, picked up by one phone lying on the counter. Nobody is marked as tailor or customer; work it out from what is said. It usually goes like this:
 1. The tailor measures and calls out a garment, then its measurements one by one ("pant... waist 32, length 40, hip 38"), then the next garment and its measurements ("now shirt, chest 40, shoulder 17").

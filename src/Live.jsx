@@ -1,5 +1,5 @@
-// The voice ball (it swells and glows with the voice), the fixed panel of customer fields,
-// and the order sheet that fills in as details are heard.
+// The voice ball (it swells and glows with the voice), the garment cards, the "Customer and order"
+// card and the "Still to hear" line: the order sheet that fills in as details are heard.
 import { useEffect, useRef } from 'react';
 import { t } from './flow/i18n.js';
 import { rowLabel, rowValueText, money, dateShort, groups, itemTitle } from './flow/format.js';

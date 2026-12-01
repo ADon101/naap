@@ -21,7 +21,7 @@
 
 ## How it works (the tailor's flow)
 1. **Open:** one welcome screen ("The order book that listens": talk while you measure → Naap writes the order → saved in one tap) → Start.
-2. **New order:** one tap on New order. Tailor and customer just talk.
+2. **New order:** one tap on the round New order button at the bottom of the orders list. Before anything is heard, faint empty boxes show the name, phone number, delivery date, amount and advance, with the line "Ask the customer their name, phone number, delivery date, amount and advance." Then tailor and customer just talk.
 3. **The slip writes itself:** one card per garment with each measurement, then price, advance, delivery day, name, phone. A green tick and a soft beep mark every new detail, and a "Still to hear" line shows what is left. No typing, and no words to read while talking.
 4. **Done:** one tap on the mic. Naap does one careful re-read of the whole conversation, then **reads the order back aloud** and marks anything missing in amber ("Not given · tap to type").
 5. **Fix:** say the change, or tap any line and type.
@@ -50,8 +50,8 @@
 ## Smart touches
 - **Learns each shop's words** from the tailor's own corrections. If "wrist 6" is corrected to "waist 6", Naap expects it next time. This happens quietly and stays on the phone. Customer names are never learned.
 - **Returning customer:** as soon as the name is heard, "Priya came on 12 Nov. Use the same measurements?"
-- **Find an order** by typing or saying the customer's name or phone.
-- **Home screen**: one plain list, soonest delivery first; late ones in red, with the money still due on each.
+- **Find an order** in the search bar at the top of the orders list: type a name or phone, or tap its mic and say the name. The list narrows in place.
+- **Home screen**: the search bar on top, then one plain list, soonest delivery first; late ones in red, with the money still due on each. The round New order button sits at the bottom centre.
 - **Read aloud** any saved order.
 - **Typing fallback** everywhere, for a noisy shop or a blocked mic.
 
@@ -86,7 +86,7 @@
 - **Storage:** orders live on the phone itself. There's no account, no database and no sign-up.
 - **Hosting:** Cloudflare Pages + Pages Functions. Free tier, custom domain.
 - **Security:** API keys sit only on the server, never in the phone. Requests are accepted only from Naap's own site, with per-visitor limits.
-- **Tested:** 73 automated tests pass, and they run on every push (GitHub Actions). The screens can be started locally with one command (`docker compose up`); voice and AI need the two keys.
+- **Tested:** 87 automated tests pass, and they run on every push (GitHub Actions). The screens can be started locally with one command (`docker compose up`); voice and AI need the two keys.
 
 ## Why it can win
 - **Voice-first by necessity:** the hands are busy, so talking is the only natural input.

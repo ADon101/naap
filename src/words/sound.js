@@ -101,13 +101,6 @@ export function levenshtein(a, b) {
   return prev[b.length];
 }
 
-/** How many spelling slips we forgive for a key of this length. */
-export function allowedSlips(len) {
-  if (len <= 3) return 0;
-  if (len <= 6) return 1;
-  return 2;
-}
-
 /** Closeness of two keys, 0..1 */
 export function similarity(a, b) {
   if (!a || !b) return 0;

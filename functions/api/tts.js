@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: /api/tts
-// POST { text, lang } -> { ok, audio (base64 mp3), mime } in Sarvam's Tamil or English voice.
+// POST { text, lang } -> { ok, audio (base64 mp3), mime } in Sarvam's Tamil, Hindi or English voice.
 import { synthesize } from '../../server/sarvam.js';
 import { limiter, fromOwnSite, json, visitor } from '../../server/guard.js';
 

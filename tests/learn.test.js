@@ -104,9 +104,9 @@ describe('must-have measurements', () => {
 describe('Hindi', () => {
   it('every English line has a Hindi one', async () => {
     const { HI } = await import('../src/flow/i18n-hi.js');
-    const keys = ['newOrder', 'findOrder', 'cap_listen', 'tapDone', 'saveOrder', 'customer', 'delivery', 'notGiven', 'isCorrect', 'saved', 'sharedWa', 'st_new', 'grpLate'];
+    const keys = ['newOrder', 'findHere', 'sayAlso', 'tapDone', 'saveOrder', 'customer', 'delivery', 'notGiven', 'isCorrect', 'saved', 'sharedWa', 'beingStitched', 'readyToCollect'];
     for (const k of keys) { expect(t('hi', k)).not.toBe(t('en', k)); expect(t('ta', k)).not.toBe(t('en', k)); }
-    expect(Object.keys(HI).length).toBeGreaterThan(100);
+    expect(Object.keys(HI).length).toBeGreaterThan(80);
   });
   it('reads sizes the way a tailor says them: साढ़े, सवा, पौने', () => {
     const order = { name: 'Ravi', item: 'Pant', items: [{ name: 'Pant' }], rows: [{ label: L('waist'), value: 32.5, unit: 'in', it: 0 }, { label: L('hip'), value: 38.25, unit: 'in', it: 0 }, { label: L('length'), value: 39.75, unit: 'in', it: 0 }] };

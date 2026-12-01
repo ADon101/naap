@@ -95,6 +95,8 @@ Open http://localhost:5173 in Chrome and allow the microphone.
 
 ## How it works
 
+The full walk-through, file by file, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ```
 Phone browser (React + Vite)
   │  Silero VAD runs on the phone: only speech is sent, never silence
@@ -120,7 +122,7 @@ Order slip on screen, saved in the phone's own storage (no account, no database)
 npm test
 ```
 
-- **73 automated tests** (Vitest) cover the order flow, the AI merge, learning, the Sarvam client, the live relay and the request guard. They run on every push, together with a Docker start-up check ([`.github/workflows/test.yml`](.github/workflows/test.yml)).
+- **87 automated tests** (Vitest) cover the order flow, the AI merge and answer clean-up, learning, money and date formats, the order book on the phone, finding a customer by a spoken name, the three language tables, the Sarvam client, the live relay and the request guard. They run on every push, together with a Docker start-up check ([`.github/workflows/test.yml`](.github/workflows/test.yml)).
 - **Voice test on the live site: 30 spoken shop conversations** (10 English, 10 Tamil, 10 Hindi, with shop background noise):
 
 | Detail | Right |
@@ -145,7 +147,8 @@ The same 30 orders typed instead of spoken scored 29 / 30, so almost every miss 
 | `src/words/` | Tailoring vocabulary, measurement labels, and sound matching for names. |
 | `server/` | Shared server code: the AI prompt and schema, Sarvam calls, the request guard. |
 | `functions/api/` | Cloudflare Pages Functions that hold the keys. |
-| `tests/` | The 73 tests. |
+| `tests/` | The 87 tests. |
+| `docs/ARCHITECTURE.md` | How one spoken order moves through the code, file by file. |
 | `Dockerfile`, `docker-compose.yml`, `nginx.conf` | The one-command start. |
 | `NAAP-SPECS.md` | The full product notes. |
 
