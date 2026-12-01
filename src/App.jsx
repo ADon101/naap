@@ -620,11 +620,19 @@ export default function App() {
                 {!review && !checking && <p className="still-line">{stillToHear(f.order, lang)}</p>}
               </>
             ) : (
+              <>
+              {/* faint, empty boxes: what still has to be asked, so nobody forgets it */}
+              <div className="ask-fields" aria-hidden="true">
+                {['fName', 'fPhone', 'fDelivery', 'fAmount', 'fAdvance'].map((k) => (
+                  <div key={k} className={`ask-field ${k === 'fName' || k === 'fPhone' ? 'wide' : ''}`}><small>{t(lang, k)}</small><b>—</b></div>
+                ))}
+              </div>
               <div className="empty center say-first">
                 <p className="say-head">{t(lang, 'sayGarment')}</p>
                 <p className="say-example">{t(lang, 'sayExample')}</p>
                 <p className="say-also">{t(lang, 'sayAlso')}</p>
               </div>
+              </>
             )}
           </div>
           <div className="take-foot">

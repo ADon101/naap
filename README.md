@@ -110,7 +110,7 @@ Order slip on screen, saved in the phone's own storage (no account, no database)
 
 - **Listening:** speech is streamed live. If the link drops, Naap falls back to sending short pieces, so an order is never lost. Sarvam is primed with tailoring words and each shop's learned words.
 - **Understanding:** Claude must answer in a fixed order format (structured output), which is checked before it reaches the screen. Haiku fills the slip while people talk; Sonnet does one careful read of the whole conversation when the tailor taps done.
-- **Languages:** screens and read-back in English, தமிழ் and हिन्दी. Listening detects the language by itself, so the customer can speak a different language from the tailor.
+- **Languages:** screens and read-back in English, தமிழ் and हिन्दी. The app opens in the phone's language and can be changed any time in ☰ Settings. Listening detects the language by itself, so the customer can speak a different language from the tailor.
 - **Storage:** orders stay on the phone. Nothing about a customer is stored on a server.
 - **Security:** the server functions accept requests only from Naap's own site, limit each visitor, and the live relay passes only audio and start/stop messages (`server/guard.js`).
 

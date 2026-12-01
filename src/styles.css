@@ -809,3 +809,9 @@ h2 { margin: 0; font-size: 18px; font-weight: 800; }
 .new-round { width: 124px; height: 124px; border-radius: 50%; border: 0; cursor: pointer; background: var(--loud); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; font: inherit; font-size: 15.5px; font-weight: 800; line-height: 1.15; text-align: center; box-shadow: 0 8px 22px rgba(255, 122, 26, .38); transition: transform .12s var(--ease); }
 .new-round:active { transform: scale(.94); }
 .new-round .mic-ico { width: 34px; height: 34px; }
+/* new order, before anything is heard: faint empty boxes for what must still be asked */
+.ask-fields { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 4px; opacity: .55; }
+.ask-field { grid-column: span 2; min-height: 54px; border: 1.5px dashed #cdcdb6; border-radius: 12px; padding: 6px 10px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
+.ask-field.wide { grid-column: span 3; }
+.ask-field small { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.2; }
+.ask-field b { font-size: 16px; font-weight: 700; color: #c2c2ae; }
