@@ -35,8 +35,8 @@ export default function App() {
   const [typed, setTyped] = useState('');
   const [showType, setShowType] = useState(false);
   const [findText, setFindText] = useState('');
-  // The welcome page opens every time the app is opened afresh (once per visit), not only the very first time
-  const [introSeen, setIntroSeen] = useState(() => { try { return sessionStorage.getItem('naap.introSeen') === '1'; } catch { return false; } });
+  // The welcome page opens every time the link is opened or the page is reloaded; Start goes to the orders list
+  const [introSeen, setIntroSeen] = useState(false);
   const [hearing, setHearing] = useState(''); // the words Sarvam is hearing right now (live listening)
   const [editing, setEditing] = useState(false); // the saved slip is being typed into
   const [flashKey, setFlashKey] = useState('');
@@ -487,7 +487,6 @@ export default function App() {
   if (!settings.setupDone || !introSeen) {
     return (
       <Setup lang={lang} onDone={(v) => {
-        try { sessionStorage.setItem('naap.introSeen', '1'); } catch { /* private mode: shows again next time */ }
         setIntroSeen(true);
         const next = { ...settings, ...v, setupDone: true };
         setSettings(next);
