@@ -22,7 +22,7 @@
 ## How it works (the tailor's flow)
 1. **Open:** one welcome screen ("The order book that listens": talk while you measure → Naap writes the order → saved in one tap) → Start.
 2. **New order:** one tap on the round New order button at the bottom of the orders list. Before anything is heard, faint empty boxes show the name, phone number, delivery date, amount and advance, with the line "Ask the customer their name, phone number, delivery date, amount and advance." Then tailor and customer just talk.
-3. **The slip writes itself:** one card per garment with each measurement, then price, advance, delivery day, name, phone. A green tick and a soft beep mark every new detail, and a "Still to hear" line shows what is left. No typing, and no words to read while talking.
+3. **The slip writes itself:** the five boxes stay on top (name, phone number, delivery date, amount, advance); each is faint until heard, then holds the answer. Below them, one card per garment collects each measurement. A green tick and a soft beep mark every new detail. No typing, and no words to read while talking.
 4. **Done:** one tap on the mic. Naap does one careful re-read of the whole conversation, then **reads the order back aloud** and marks anything missing in amber ("Not given · tap to type").
 5. **Fix:** say the change, or tap any line and type.
 6. **Save:** one tap. The order slip is shown.

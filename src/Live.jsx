@@ -1,5 +1,5 @@
-// The voice ball (it swells and glows with the voice), the garment cards, the "Customer and order"
-// card and the "Still to hear" line: the order sheet that fills in as details are heard.
+// The voice ball (it swells and glows with the voice), the five boxes that stay on top while an
+// order is taken, the garment cards and the "Customer and order" card.
 import { useEffect, useRef } from 'react';
 import { t } from './flow/i18n.js';
 import { rowLabel, rowValueText, money, dateShort, groups, itemTitle } from './flow/format.js';
@@ -108,7 +108,6 @@ export const phoneText = (p) => (p ? String(p).replace(/(\d{5})(\d{5})/, '$1 $2'
 
 /**
  * The customer and the money, in one card under the garments.
- * live:   only what has been heard so far (nothing at all until something is heard)
  * review: every line; anything still needed is an amber "Not given · tap to type" line
  * saved:  phone, delivery day, total and advance (the name is in the page heading)
  */
@@ -120,28 +119,39 @@ export function OrderCard({ order, lang, mode = 'saved', missing = [], onEdit = 
     ['price', t(lang, 'total'), order.price === undefined || order.price === null ? '' : money(order.price)],
     ['advance', t(lang, 'advance'), order.advance === undefined || order.advance === null ? '' : money(order.advance)],
   ].filter(Boolean);
-  const shown = mode === 'live' ? rows.filter(([, , v]) => v) : rows;
-  if (!shown.length) return null;
   return (
     <section className={`block ocard2 ${onEdit ? 'tap' : ''}`} onClick={onEdit || undefined}>
       <header className="block-head"><b>{t(lang, 'customerOrder')}</b></header>
-      {shown.map(([key, label, value]) => (missing.includes(key) && !value
+      {rows.map(([key, label, value]) => (missing.includes(key) && !value
         ? <Row key={key} label={label} value={t(lang, 'notGivenTap')} cls="gap-row" />
         : <Row key={key} label={label} value={value || '—'} cls={value ? '' : 'dim'} />))}
     </section>
   );
 }
 
-/** "Still to hear: delivery day, total, advance" — shown while the order is being taken. */
-export function stillToHear(order, lang) {
-  const left = [
-    !order.name && t(lang, 'customer'),
-    !order.phone && t(lang, 'phone'),
-    !order.delivery && t(lang, 'deliveryDay'),
-    (order.price === undefined || order.price === null) && t(lang, 'total'),
-    (order.advance === undefined || order.advance === null) && t(lang, 'advance'),
-  ].filter(Boolean).map((x) => x.toLowerCase());
-  return left.length ? t(lang, 'stillToHear', { list: left.join(', ') }) : '';
+/**
+ * The five things to ask the customer, as boxes that stay on top while the order is taken:
+ * name, phone number, delivery date, amount, advance. An empty box is faint and dashed (a
+ * reminder to ask); once the detail is heard it is written into the same box.
+ */
+export function AskFields({ order, lang }) {
+  const boxes = [
+    ['fName', order.name, true],
+    ['fPhone', phoneText(order.phone), true],
+    ['fDelivery', order.delivery ? dateShort(order.delivery, lang) : '', false],
+    ['fAmount', order.price === undefined || order.price === null ? '' : money(order.price), false],
+    ['fAdvance', order.advance === undefined || order.advance === null ? '' : money(order.advance), false],
+  ];
+  return (
+    <div className="ask-fields">
+      {boxes.map(([key, value, wide]) => (
+        <div key={key} className={`ask-field ${wide ? 'wide' : ''} ${value ? 'filled' : ''}`}>
+          <small>{t(lang, key)}</small>
+          <b>{value || '—'}</b>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 /**

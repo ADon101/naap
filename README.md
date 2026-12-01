@@ -29,7 +29,7 @@ Voice is not an extra here. It is the only input that fits the job.
 ## What Naap does
 
 1. **New order:** one tap on the round button. The tailor and the customer just talk.
-2. **The slip writes itself:** one card per garment with each measurement, then the name, phone, delivery day, total and advance. A tick and a soft beep mark every new detail.
+2. **The slip writes itself:** five boxes stay on top (name, phone number, delivery date, amount, advance) and fill in as each is heard, so the tailor sees at a glance what is still to ask. Below them, one card per garment collects each measurement. A tick and a soft beep mark every new detail.
 3. **Done:** one tap. Naap re-reads the whole conversation once, **reads the order back aloud**, and marks anything missing in amber.
 4. **Fix:** say the change, or tap any line and type.
 5. **Save:** one tap. The numbered slip shows the money still due.

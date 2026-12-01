@@ -26,7 +26,7 @@ This page follows one spoken order through the code, from the tap on **New order
  /api/extract → Claude Haiku → order as fixed JSON      functions/api/extract.js + server/extract.js
         │                                                (ORDER_SCHEMA, structured output)
         ▼
- Merged into the open order, tick + beep                src/flow/ai.js  mergeAi() → src/Live.jsx  Garments, OrderCard
+ Merged into the open order, tick + beep                src/flow/ai.js  mergeAi() → src/Live.jsx  AskFields, Garments
         │
         ▼
  Tailor taps done: Claude Sonnet re-reads the WHOLE    src/App.jsx  finishOrder()  (final: true)
@@ -55,14 +55,14 @@ This page follows one spoken order through the code, from the tap on **New order
 | `main.jsx` | Starts the app. In local development (`npm run dev`) every open starts fresh. |
 | `App.jsx` | The app's state and the voice and AI flow: listening, queuing sentences to Claude, the final read, saving, finding. It picks which screen to show. |
 | `screens/HomeScreen.jsx` | Orders list: search bar (type or say a name), one list soonest first, round New order button. |
-| `screens/TakeOrderScreen.jsx` | Taking an order (the slip writes itself) and the check page after the read-back. |
+| `screens/TakeOrderScreen.jsx` | Taking an order (five boxes on top fill in as heard, garment cards below) and the check page after the read-back. |
 | `screens/SlipScreen.jsx` | The numbered slip right after saving. |
 | `screens/OrderScreen.jsx` | A saved order: status card, garments, change by voice or by typing. |
 | `screens/SettingsScreen.jsx` | Language, trade, shop name, Start fresh. |
 | `screens/SlipEdit.jsx` | The typing form used to fix any line (no AI). |
 | `screens/parts.jsx` | Shared pieces: top bar, warning banners, one order in a list, order heading, status card. |
 | `Setup.jsx` | The welcome screen shown on each fresh visit. |
-| `Live.jsx` | The voice ball, the garment cards, the "Customer and order" card and the "Still to hear" line. |
+| `Live.jsx` | The voice ball, the five boxes that stay on top while an order is taken, the garment cards and the "Customer and order" card. |
 | `components.jsx` | Icons, the typing box and the search bar with its mic. |
 | `vadEar.js` | Listening with Silero VAD on the phone: finds where speech starts and stops, sends pieces to `/api/stt`. |
 | `liveEar.js` | Live listening: streams only the speech frames to `/api/stt-live`; falls back to `vadEar.js` if the link fails. |

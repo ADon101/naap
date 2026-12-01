@@ -61,7 +61,6 @@ const T = {
     amtDue: '{amount} due',
     customerOrder: 'Customer and order',
     notGivenTap: 'Not given · tap to type',
-    stillToHear: 'Still to hear: {list}',
     beingStitched: 'Being stitched',
     itsReady: "It's ready",
     readyToCollect: 'Ready to collect',
@@ -73,7 +72,6 @@ const T = {
     listeningDone: 'Listening · Tap when done',
     tapMicSpeak: 'Tap the mic to speak',
     readingStop: 'Reading back · Tap to stop',
-    deliveryDay: 'delivery day',
     needNamePhone: 'Customer name and phone are needed to save.',
     materialHint: '3 m cloth, lining',
     introHead: 'The order book that listens',
@@ -172,7 +170,6 @@ const T = {
     amtDue: 'மீதி {amount}',
     customerOrder: 'வாடிக்கையாளர், ஆர்டர்',
     notGivenTap: 'சொல்லவில்லை · தொட்டு எழுதுங்கள்',
-    stillToHear: 'இன்னும் கேட்க வேண்டியது: {list}',
     beingStitched: 'தைக்கப்படுகிறது',
     itsReady: 'தயார்',
     readyToCollect: 'வாங்கத் தயார்',
@@ -184,7 +181,6 @@ const T = {
     listeningDone: 'கேட்கிறேன் · முடிந்ததும் தொடுங்கள்',
     tapMicSpeak: 'பேச மைக்கைத் தொடுங்கள்',
     readingStop: 'படிக்கிறேன் · நிறுத்தத் தொடுங்கள்',
-    deliveryDay: 'டெலிவரி நாள்',
     needNamePhone: 'சேமிக்க வாடிக்கையாளர் பெயரும் ஃபோன் எண்ணும் தேவை.',
     materialHint: '3 மீட்டர் துணி, லைனிங்',
     introHead: 'கேட்டு எழுதும் ஆர்டர் புத்தகம்',
@@ -246,7 +242,7 @@ const T = {
 };
 
 // Hindi: the full table lives in i18n-hi.js; lines added after it was translated sit here
-T.hi = { ...HI, customerOrder: 'ग्राहक और ऑर्डर', notGivenTap: 'नहीं बताया · टैप करके लिखें', stillToHear: 'अभी सुनना है: {list}', beingStitched: 'सिलाई चल रही है', itsReady: 'तैयार है', readyToCollect: 'ले जाने के लिए तैयार', deliveredToCustomer: 'ग्राहक को दे दिया', undo: 'वापस', listen: 'सुनें', savedNo: 'सेव हुआ · नंबर {id}', tapMicChange: 'बदलाव बोलने के लिए माइक दबाएँ', listeningDone: 'सुन रहा हूँ · हो जाए तो दबाएँ', tapMicSpeak: 'बोलने के लिए माइक दबाएँ', readingStop: 'पढ़ रहा हूँ · रोकने के लिए दबाएँ', deliveryDay: 'डिलीवरी का दिन', materialHint: '3 मीटर कपड़ा, अस्तर', introHead: 'सुनकर लिखने वाली ऑर्डर बुक', introFor: 'दर्ज़ियों के लिए*', introStep1: 'नाप लेते हुए बस बोलिए', introSay: '“पैंट, कमर 32, लंबाई 40… शुक्रवार, 900 रुपये”', introStep2: 'Naap ऑर्डर लिख देता है', introSlip: 'कमर:32 इंच|लंबाई:40 इंच|डिलीवरी:शुक्र · ₹900', introStep3: 'एक टैप में सेव, कभी नहीं खोता', introNote: '* पहले दर्ज़ियों के लिए। आगे बढ़ई और नाप से काम करने वाले दूसरे कारीगरों के लिए।', needNamePhone: 'सेव करने के लिए ग्राहक का नाम और फ़ोन नंबर ज़रूरी है।', appLanguage: 'ऐप की भाषा', amtDue: 'बाकी {amount}', missingMeas: '{item}: {list} नहीं है।' };
+T.hi = { ...HI, customerOrder: 'ग्राहक और ऑर्डर', notGivenTap: 'नहीं बताया · टैप करके लिखें', beingStitched: 'सिलाई चल रही है', itsReady: 'तैयार है', readyToCollect: 'ले जाने के लिए तैयार', deliveredToCustomer: 'ग्राहक को दे दिया', undo: 'वापस', listen: 'सुनें', savedNo: 'सेव हुआ · नंबर {id}', tapMicChange: 'बदलाव बोलने के लिए माइक दबाएँ', listeningDone: 'सुन रहा हूँ · हो जाए तो दबाएँ', tapMicSpeak: 'बोलने के लिए माइक दबाएँ', readingStop: 'पढ़ रहा हूँ · रोकने के लिए दबाएँ', materialHint: '3 मीटर कपड़ा, अस्तर', introHead: 'सुनकर लिखने वाली ऑर्डर बुक', introFor: 'दर्ज़ियों के लिए*', introStep1: 'नाप लेते हुए बस बोलिए', introSay: '“पैंट, कमर 32, लंबाई 40… शुक्रवार, 900 रुपये”', introStep2: 'Naap ऑर्डर लिख देता है', introSlip: 'कमर:32 इंच|लंबाई:40 इंच|डिलीवरी:शुक्र · ₹900', introStep3: 'एक टैप में सेव, कभी नहीं खोता', introNote: '* पहले दर्ज़ियों के लिए। आगे बढ़ई और नाप से काम करने वाले दूसरे कारीगरों के लिए।', needNamePhone: 'सेव करने के लिए ग्राहक का नाम और फ़ोन नंबर ज़रूरी है।', appLanguage: 'ऐप की भाषा', amtDue: 'बाकी {amount}', missingMeas: '{item}: {list} नहीं है।' };
 
 export const TRADE_NAMES = {
   en: { tailoring: 'Tailoring', carpentry: 'Carpentry', metal: 'Metal fabrication', glass: 'Glass', curtains: 'Curtains', other: 'Other' },

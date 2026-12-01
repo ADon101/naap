@@ -752,7 +752,6 @@ h2 { margin: 0; font-size: 18px; font-weight: 800; }
 .take-scroll .sheet { gap: 10px; }
 .say-first { margin: auto 0; padding: 0 10px; }
 .say-first .say-head { font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.3; }
-.still-line { margin: 2px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
 .take-foot { align-items: center; gap: 6px; padding-top: 8px; }
 .take-foot .orb-shell.live { --size: 78px; }
 .take-caption { margin: 2px 0 0; text-align: center; font-size: 14.5px; font-weight: 700; color: var(--peacock); }
@@ -810,8 +809,11 @@ h2 { margin: 0; font-size: 18px; font-weight: 800; }
 .new-round:active { transform: scale(.94); }
 .new-round .mic-ico { width: 34px; height: 34px; }
 /* new order, before anything is heard: faint empty boxes for what must still be asked */
-.ask-fields { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 4px; opacity: .55; }
-.ask-field { grid-column: span 2; min-height: 54px; border: 1.5px dashed #cdcdb6; border-radius: 12px; padding: 6px 10px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
+.ask-fields { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 4px 0 10px; }
+.ask-field { grid-column: span 2; min-width: 0; min-height: 54px; border: 1.5px dashed #cdcdb6; border-radius: 12px; padding: 6px 10px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; opacity: .55; }
 .ask-field.wide { grid-column: span 3; }
 .ask-field small { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.2; }
-.ask-field b { font-size: 16px; font-weight: 700; color: #c2c2ae; }
+.ask-field b { font-size: 16px; font-weight: 700; color: #c2c2ae; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+/* heard: the box turns solid and holds the answer */
+.ask-field.filled { opacity: 1; border: 1px solid var(--line); background: var(--card); animation: pop .35s ease-out; }
+.ask-field.filled b { color: var(--ink); font-weight: 800; }

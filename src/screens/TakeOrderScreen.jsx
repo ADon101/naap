@@ -1,12 +1,13 @@
 // Taking an order, and the check page after the read-back.
-// While listening: the slip writes itself (garment cards, "Customer and order", "Still to hear").
+// While listening: five boxes stay on top (name, phone number, delivery date, amount, advance) and
+// fill in as each is heard; the garment cards write themselves below.
 // After the tap: the order is read back; anything missing is an amber "Not given · tap to type"
 // line; the bottom bar is Listen | mic (say a change) | Save order.
 import { t } from '../flow/i18n.js';
 import { missingFields, canSave, hasData } from '../flow/flow.js';
 import { localeOf } from '../flow/format.js';
 import { TypedBox, SpeakerIcon } from '../components.jsx';
-import { Orb, OrderCard, Garments, stillToHear } from '../Live.jsx';
+import { Orb, OrderCard, Garments, AskFields } from '../Live.jsx';
 import SlipEdit from './SlipEdit.jsx';
 
 export default function TakeOrderScreen({
@@ -41,6 +42,8 @@ export default function TakeOrderScreen({
           </div>
         ) : (
           <>
+            {/* what to ask the customer: stays in place, and each answer is written into its own box */}
+            {!review && <AskFields order={f.order} lang={lang} />}
             <div className="take-scroll">
               {lastVisit && !review && !f.order.rows.length && (
                 <div className="again-card pop">
@@ -54,23 +57,14 @@ export default function TakeOrderScreen({
               {heard ? (
                 <>
                   <Garments order={f.order} lang={lang} trade={f.trade} live flashKey={flashKey} check={review} onEdit={onEdit} />
-                  <OrderCard order={f.order} lang={lang} mode={review ? 'review' : 'live'} missing={review ? missingFields(f.order) : []} onEdit={onEdit} />
-                  {!review && !checking && <p className="still-line">{stillToHear(f.order, lang)}</p>}
+                  {review && <OrderCard order={f.order} lang={lang} mode="review" missing={missingFields(f.order)} onEdit={onEdit} />}
                 </>
               ) : (
-                <>
-                  {/* faint, empty boxes: what still has to be asked, so nobody forgets it */}
-                  <div className="ask-fields" aria-hidden="true">
-                    {['fName', 'fPhone', 'fDelivery', 'fAmount', 'fAdvance'].map((k) => (
-                      <div key={k} className={`ask-field ${k === 'fName' || k === 'fPhone' ? 'wide' : ''}`}><small>{t(lang, k)}</small><b>—</b></div>
-                    ))}
-                  </div>
-                  <div className="empty center say-first">
-                    <p className="say-head">{t(lang, 'sayGarment')}</p>
-                    <p className="say-example">{t(lang, 'sayExample')}</p>
-                    <p className="say-also">{t(lang, 'sayAlso')}</p>
-                  </div>
-                </>
+                <div className="empty center say-first">
+                  <p className="say-head">{t(lang, 'sayGarment')}</p>
+                  <p className="say-example">{t(lang, 'sayExample')}</p>
+                  <p className="say-also">{t(lang, 'sayAlso')}</p>
+                </div>
               )}
             </div>
             <div className="take-foot">
