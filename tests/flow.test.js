@@ -152,3 +152,15 @@ describe('must-have measurements for every major new garment', () => {
   });
   it('garments without a template are not asked for anything', () => expect(ask('Saree fall')).toEqual([]));
 });
+
+describe('has anything been heard yet', () => {
+  it('an empty order has nothing; any one detail counts', async () => {
+    const { hasData, newOrder } = await import('../src/flow/flow.js');
+    const empty = newOrder(new Date(2026, 11, 1));
+    expect(hasData(empty)).toBe(false);
+    expect(hasData({ ...empty, name: 'Ravi' })).toBe(true);
+    expect(hasData({ ...empty, price: 0 })).toBe(true);
+    expect(hasData({ ...empty, rows: [{ label: { key: 'waist' }, value: 32 }] })).toBe(true);
+  });
+});
+

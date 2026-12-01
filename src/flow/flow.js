@@ -47,6 +47,11 @@ export function missingMeasures(order) {
   }).filter(Boolean);
 }
 
+/** Has anything at all been heard or typed for this order? */
+export function hasData(o) {
+  return !!(o.name || o.items.length || o.rows.length || o.price !== undefined || o.delivery || o.note || o.material);
+}
+
 /** A 10-digit Indian mobile number. */
 export const validPhone = (p) => /^[6-9]\d{9}$/.test(String(p || '').replace(/\D/g, ''));
 

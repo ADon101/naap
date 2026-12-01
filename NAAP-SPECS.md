@@ -86,7 +86,7 @@
 - **Storage:** orders live on the phone itself. There's no account, no database and no sign-up.
 - **Hosting:** Cloudflare Pages + Pages Functions. Free tier, custom domain.
 - **Security:** API keys sit only on the server, never in the phone. Requests are accepted only from Naap's own site, with per-visitor limits.
-- **Tested:** 87 automated tests pass, and they run on every push (GitHub Actions). The screens can be started locally with one command (`docker compose up`); voice and AI need the two keys.
+- **Tested:** 88 automated tests pass, and they run on every push (GitHub Actions). The screens can be started locally with one command (`docker compose up`); voice and AI need the two keys.
 
 ## Why it can win
 - **Voice-first by necessity:** the hands are busy, so talking is the only natural input.

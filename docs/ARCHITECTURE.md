@@ -39,10 +39,10 @@ This page follows one spoken order through the code, from the tap on **New order
  /api/tts → Sarvam bulbul:v4-flash → voice              functions/api/tts.js, src/sarvam.js  sarvamSpeak()
         │
         ▼
- Fix by voice (same path) or by typing (no AI)          src/App.jsx  SlipEdit
+ Fix by voice (same path) or by typing (no AI)          src/screens/SlipEdit.jsx
         │
         ▼
- Save (needs name + 10-digit phone)                     src/flow/flow.js  canSave()
+ Save (needs name + 10-digit phone)                     src/flow/flow.js  canSave() → src/screens/SlipScreen.jsx
         │
         ▼
  Stored on the phone, learned from corrections          src/flow/store.js (localStorage), src/flow/learn.js
@@ -53,7 +53,14 @@ This page follows one spoken order through the code, from the tap on **New order
 | File | Job |
 |---|---|
 | `main.jsx` | Starts the app. In local development (`npm run dev`) every open starts fresh. |
-| `App.jsx` | All screens (orders list, taking an order, check, slip, saved order, settings) and the voice and AI flow that connects them. |
+| `App.jsx` | The app's state and the voice and AI flow: listening, queuing sentences to Claude, the final read, saving, finding. It picks which screen to show. |
+| `screens/HomeScreen.jsx` | Orders list: search bar (type or say a name), one list soonest first, round New order button. |
+| `screens/TakeOrderScreen.jsx` | Taking an order (the slip writes itself) and the check page after the read-back. |
+| `screens/SlipScreen.jsx` | The numbered slip right after saving. |
+| `screens/OrderScreen.jsx` | A saved order: status card, garments, change by voice or by typing. |
+| `screens/SettingsScreen.jsx` | Language, trade, shop name, Start fresh. |
+| `screens/SlipEdit.jsx` | The typing form used to fix any line (no AI). |
+| `screens/parts.jsx` | Shared pieces: top bar, warning banners, one order in a list, order heading, status card. |
 | `Setup.jsx` | The welcome screen shown on each fresh visit. |
 | `Live.jsx` | The voice ball, the garment cards, the "Customer and order" card and the "Still to hear" line. |
 | `components.jsx` | Icons, the typing box and the search bar with its mic. |

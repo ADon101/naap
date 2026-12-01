@@ -122,7 +122,7 @@ Order slip on screen, saved in the phone's own storage (no account, no database)
 npm test
 ```
 
-- **87 automated tests** (Vitest) cover the order flow, the AI merge and answer clean-up, learning, money and date formats, the order book on the phone, finding a customer by a spoken name, the three language tables, the Sarvam client, the live relay and the request guard. They run on every push, together with a Docker start-up check ([`.github/workflows/test.yml`](.github/workflows/test.yml)).
+- **88 automated tests** (Vitest) cover the order flow, the AI merge and answer clean-up, learning, money and date formats, the order book on the phone, finding a customer by a spoken name, the three language tables, the Sarvam client, the live relay and the request guard. They run on every push, together with a Docker start-up check ([`.github/workflows/test.yml`](.github/workflows/test.yml)).
 - **Voice test on the live site: 30 spoken shop conversations** (10 English, 10 Tamil, 10 Hindi, with shop background noise):
 
 | Detail | Right |
@@ -141,13 +141,15 @@ The same 30 orders typed instead of spoken scored 29 / 30, so almost every miss 
 
 | Path | What is in it |
 |---|---|
-| `src/App.jsx`, `src/Live.jsx`, `src/components.jsx` | The screens and the voice flow. |
+| `src/App.jsx` | The app's state and the voice and AI flow. |
+| `src/screens/` | One file per screen (orders list, taking an order, slip, saved order, settings) and the typing form. |
+| `src/Live.jsx`, `src/components.jsx` | The voice ball, the order cards, icons and the search bar. |
 | `src/liveEar.js`, `src/vadEar.js`, `src/sarvam.js` | Listening: live streaming, the fallback, and the Sarvam client. |
 | `src/flow/` | Order logic, AI merge, learning, formats, storage, and the three languages. |
 | `src/words/` | Tailoring vocabulary, measurement labels, and sound matching for names. |
 | `server/` | Shared server code: the AI prompt and schema, Sarvam calls, the request guard. |
 | `functions/api/` | Cloudflare Pages Functions that hold the keys. |
-| `tests/` | The 87 tests. |
+| `tests/` | The 88 tests. |
 | `docs/ARCHITECTURE.md` | How one spoken order moves through the code, file by file. |
 | `Dockerfile`, `docker-compose.yml`, `nginx.conf` | The one-command start. |
 | `NAAP-SPECS.md` | The full product notes. |
